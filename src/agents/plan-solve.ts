@@ -73,12 +73,13 @@ export class PlanSolveAgent {
     ];
 
     for (const [i, task] of plan.entries()) {
-      const stepResult = await this.solveStep(messages, i + 1, task);
+      messages.push({ role: "user", content: `请执行第 ${i + 1} 步：${task}` });
+      const stepResult = await this.solveStep(messages);
       totalTokens += stepResult.tokens;
       steps.push({ index: i + 1, description: task, result: stepResult.answer });
       messages.push({
         role: "assistant",
-        content: `第 ${i + 1} 步完成：${stepResult.answer}`,
+        content: `第 ${i + 1} 步结果：${stepResult.answer}`,
       });
     }
 
@@ -120,16 +121,10 @@ export class PlanSolveAgent {
     return res.steps;
   }
 
-  /** Solver：执行单个子步骤（允许工具调用） */
+  /** Solver：在给定消息序列上执行当前子步骤（允许工具调用，就地追加消息） */
   private async solveStep(
-    messages: ChatMessage[],
-    stepIndex: number,
-    task: string,
+    stepMessages: ChatMessage[],
   ): Promise<{ answer: string; tokens: number }> {
-    const stepMessages: ChatMessage[] = [
-      ...messages,
-      { role: "user", content: `请执行第 ${stepIndex} 步：${task}` },
-    ];
     let tokens = 0;
 
     for (let round = 0; round < this.options.maxStepsPerTask; round++) {
@@ -162,6 +157,6 @@ export class PlanSolveAgent {
         stepMessages.push({ role: "tool", tool_call_id: call.id, content: result });
       }
     }
-    throw new Error(`第 ${stepIndex} 步超过最大迭代轮数`);
+    throw new Error("子步骤超过最大迭代轮数");
   }
 }

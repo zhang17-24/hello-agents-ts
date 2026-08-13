@@ -71,13 +71,14 @@ describe("ReActAgent", () => {
     expect(result.steps).toHaveLength(2);
     expect(result.steps[0]?.toolCalls[0]?.function.name).toBe("calculator");
 
-    // 第二轮请求中应包含 tool 角色消息（工具执行结果）
+    // 第二轮请求中应包含 tool 角色消息（工具执行结果），且消息序列标准交替
     const secondCall = fetchMock.mock.calls[1] as [string, RequestInit];
     const body = JSON.parse(secondCall[1].body as string) as {
       messages: Array<{ role: string; content?: string }>;
     };
+    const roles = body.messages.map((m) => m.role);
+    expect(roles).toEqual(["system", "user", "assistant", "tool"]);
     const toolMessage = body.messages.find((m) => m.role === "tool");
-    expect(toolMessage).toBeDefined();
     expect(toolMessage?.content).toContain("5");
   });
 

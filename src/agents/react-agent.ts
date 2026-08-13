@@ -59,13 +59,15 @@ export class ReActAgent {
 
   /** 运行 Agent，返回最终答案与执行轨迹 */
   async run(userInput: string): Promise<AgentResult> {
-    const messages: ChatMessage[] = [{ role: "system", content: this.options.systemPrompt }];
+    // 标准消息序列：[system, user, assistant(tool_calls), tool, ...]，严格交替
+    const messages: ChatMessage[] = [
+      { role: "system", content: this.options.systemPrompt },
+      { role: "user", content: userInput },
+    ];
     const steps: AgentStep[] = [];
     let totalTokens = 0;
 
     for (let step = 0; step < this.options.maxSteps; step++) {
-      messages.push({ role: "user", content: userInput });
-
       const res = await this.llm.chat({
         messages,
         tools: this.options.tools?.definitions(),
@@ -89,14 +91,12 @@ export class ReActAgent {
         return { answer: thought, steps, totalTokens };
       }
 
-      // 有工具调用：执行并追加结果
-      const assistantMessage: ChatMessage = {
+      // 有工具调用：追加 assistant(tool_calls) 消息，再追加各工具执行结果
+      messages.push({
         role: "assistant",
         content: thought,
         tool_calls: toolCalls,
-      };
-      // 上一条消息是 user 消息，替换为 assistant 消息（本轮 LLM 的输出）
-      messages[messages.length - 1] = assistantMessage;
+      });
 
       for (const call of toolCalls) {
         const toolName = call.function.name;
