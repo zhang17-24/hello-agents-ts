@@ -1,0 +1,111 @@
+{
+  "judge": {
+    "total": 5,
+    "avgScore": 3.1333333333333333,
+    "passRate": 0.4,
+    "excellentRate": 0.2,
+    "dimensionAverages": {
+      "correctness": 2.8,
+      "completeness": 3,
+      "clarity": 3.6
+    },
+    "details": [
+      {
+        "question": "3 乘以 7 等于多少？",
+        "referenceAnswer": "21",
+        "agentAnswer": "21",
+        "scores": {
+          "correctness": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "average": 5,
+          "comments": "与参考答案归一化后完全一致；完整性 5（覆盖要点比例）；清晰度 5（长度启发式）"
+        }
+      },
+      {
+        "question": "中国的首都是哪座城市？",
+        "referenceAnswer": "北京",
+        "agentAnswer": "中国的首都是北京，位于华北平原。",
+        "scores": {
+          "correctness": 4,
+          "completeness": 4,
+          "clarity": 5,
+          "average": 4.333333333333333,
+          "comments": "回答包含参考答案的核心内容，但有额外信息；完整性 4（覆盖要点比例）；清晰度 5（长度启发式）"
+        }
+      },
+      {
+        "question": "太阳从哪个方向升起？",
+        "referenceAnswer": "东方",
+        "agentAnswer": "西方",
+        "scores": {
+          "correctness": 2,
+          "completeness": 2,
+          "clarity": 2,
+          "average": 2,
+          "comments": "仅与参考答案沾边，核心内容错误；完整性 2（覆盖要点比例）；清晰度 2（长度启发式）"
+        }
+      },
+      {
+        "question": "请列出太阳系中离太阳最近的三颗行星。",
+        "referenceAnswer": "水星,金星,地球",
+        "agentAnswer": "水星、金星",
+        "scores": {
+          "correctness": 2,
+          "completeness": 3,
+          "clarity": 5,
+          "average": 3.3333333333333335,
+          "comments": "仅与参考答案沾边，核心内容错误；完整性 3（覆盖要点比例）；清晰度 5（长度启发式）"
+        }
+      },
+      {
+        "question": "一年有多少个月？",
+        "referenceAnswer": "12",
+        "agentAnswer": "",
+        "scores": {
+          "correctness": 1,
+          "completeness": 1,
+          "clarity": 1,
+          "average": 1,
+          "comments": "回答为空，完全无效；完整性 1（覆盖要点比例）；清晰度 1（长度启发式）"
+        }
+      }
+    ]
+  },
+  "winRate": {
+    "total": 5,
+    "wins": 1,
+    "losses": 3,
+    "ties": 1,
+    "winRate": 0.2,
+    "lossRate": 0.6,
+    "tieRate": 0.2,
+    "comparisons": [
+      {
+        "question": "3 乘以 7 等于多少？",
+        "outcome": "Tie",
+        "reason": "候选 A 均分 5.00 vs 候选 B 均分 5.00"
+      },
+      {
+        "question": "中国的首都是哪座城市？",
+        "outcome": "A",
+        "reason": "候选 A 均分 5.00 vs 候选 B 均分 4.33"
+      },
+      {
+        "question": "太阳从哪个方向升起？",
+        "outcome": "B",
+        "reason": "候选 A 均分 2.00 vs 候选 B 均分 5.00"
+      },
+      {
+        "question": "请列出太阳系中离太阳最近的三颗行星。",
+        "outcome": "B",
+        "reason": "候选 A 均分 3.33 vs 候选 B 均分 5.00"
+      },
+      {
+        "question": "一年有多少个月？",
+        "outcome": "B",
+        "reason": "候选 A 均分 1.00 vs 候选 B 均分 5.00"
+      }
+    ]
+  }
+}

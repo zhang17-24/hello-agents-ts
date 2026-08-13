@@ -1,0 +1,204 @@
+[
+  {
+    "agentName": "MockAgent-答对一半",
+    "datasetName": "chapter12-demo",
+    "timestamp": "2026-08-13 12:01:35",
+    "records": [
+      {
+        "answer": "21",
+        "rounds": 1,
+        "totalTokens": 155,
+        "durationMs": 5,
+        "itemId": "q1",
+        "question": "3 乘以 7 等于多少？",
+        "expectedAnswer": "21",
+        "category": "算术",
+        "success": true
+      },
+      {
+        "answer": "抱歉，这道题我不会。",
+        "rounds": 2,
+        "totalTokens": 190,
+        "durationMs": 8,
+        "itemId": "q2",
+        "question": "中国的首都是哪座城市？",
+        "expectedAnswer": "北京",
+        "category": "常识",
+        "success": false
+      },
+      {
+        "answer": "20",
+        "rounds": 1,
+        "totalTokens": 225,
+        "durationMs": 11,
+        "itemId": "q3",
+        "question": "三角形的底是 10、高是 4，面积是多少？",
+        "expectedAnswer": "20",
+        "category": "几何",
+        "success": true
+      },
+      {
+        "answer": "抱歉，这道题我不会。",
+        "rounds": 2,
+        "totalTokens": 260,
+        "durationMs": 14,
+        "itemId": "q4",
+        "question": "一年有多少个月？",
+        "expectedAnswer": "12",
+        "category": "常识",
+        "success": false
+      },
+      {
+        "answer": "东方",
+        "rounds": 1,
+        "totalTokens": 295,
+        "durationMs": 17,
+        "itemId": "q5",
+        "question": "太阳从哪个方向升起？",
+        "expectedAnswer": "东方",
+        "category": "常识",
+        "success": true
+      },
+      {
+        "answer": "抱歉，这道题我不会。",
+        "rounds": 2,
+        "totalTokens": 330,
+        "durationMs": 20,
+        "itemId": "q6",
+        "question": "1000 加 234 等于多少？",
+        "expectedAnswer": "1,234",
+        "category": "算术",
+        "success": false
+      }
+    ],
+    "metrics": {
+      "total": 6,
+      "successCount": 3,
+      "successRate": 0.5,
+      "avgRounds": 1.5,
+      "avgTokens": 242.5,
+      "avgDurationMs": 12.5,
+      "byCategory": [
+        {
+          "category": "算术",
+          "total": 2,
+          "successCount": 1,
+          "successRate": 0.5
+        },
+        {
+          "category": "常识",
+          "total": 3,
+          "successCount": 1,
+          "successRate": 0.3333333333333333
+        },
+        {
+          "category": "几何",
+          "total": 1,
+          "successCount": 1,
+          "successRate": 1
+        }
+      ]
+    }
+  },
+  {
+    "agentName": "MockAgent-全部答对",
+    "datasetName": "chapter12-demo",
+    "timestamp": "2026-08-13 12:01:35",
+    "records": [
+      {
+        "answer": "21",
+        "rounds": 1,
+        "totalTokens": 90,
+        "durationMs": 2,
+        "itemId": "q1",
+        "question": "3 乘以 7 等于多少？",
+        "expectedAnswer": "21",
+        "category": "算术",
+        "success": true
+      },
+      {
+        "answer": "北京",
+        "rounds": 1,
+        "totalTokens": 90,
+        "durationMs": 2,
+        "itemId": "q2",
+        "question": "中国的首都是哪座城市？",
+        "expectedAnswer": "北京",
+        "category": "常识",
+        "success": true
+      },
+      {
+        "answer": "20",
+        "rounds": 1,
+        "totalTokens": 90,
+        "durationMs": 2,
+        "itemId": "q3",
+        "question": "三角形的底是 10、高是 4，面积是多少？",
+        "expectedAnswer": "20",
+        "category": "几何",
+        "success": true
+      },
+      {
+        "answer": "12",
+        "rounds": 1,
+        "totalTokens": 90,
+        "durationMs": 2,
+        "itemId": "q4",
+        "question": "一年有多少个月？",
+        "expectedAnswer": "12",
+        "category": "常识",
+        "success": true
+      },
+      {
+        "answer": "东方",
+        "rounds": 1,
+        "totalTokens": 90,
+        "durationMs": 2,
+        "itemId": "q5",
+        "question": "太阳从哪个方向升起？",
+        "expectedAnswer": "东方",
+        "category": "常识",
+        "success": true
+      },
+      {
+        "answer": "1234",
+        "rounds": 1,
+        "totalTokens": 90,
+        "durationMs": 2,
+        "itemId": "q6",
+        "question": "1000 加 234 等于多少？",
+        "expectedAnswer": "1,234",
+        "category": "算术",
+        "success": true
+      }
+    ],
+    "metrics": {
+      "total": 6,
+      "successCount": 6,
+      "successRate": 1,
+      "avgRounds": 1,
+      "avgTokens": 90,
+      "avgDurationMs": 2,
+      "byCategory": [
+        {
+          "category": "算术",
+          "total": 2,
+          "successCount": 2,
+          "successRate": 1
+        },
+        {
+          "category": "常识",
+          "total": 3,
+          "successCount": 3,
+          "successRate": 1
+        },
+        {
+          "category": "几何",
+          "total": 1,
+          "successCount": 1,
+          "successRate": 1
+        }
+      ]
+    }
+  }
+]
