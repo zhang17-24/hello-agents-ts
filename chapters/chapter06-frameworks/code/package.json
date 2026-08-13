@@ -1,0 +1,31 @@
+{
+  "name": "chapter06-frameworks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "第六章 框架开发实践：LangChain.js / LlamaIndex.TS / AutoGen.js / LangGraph.js 示例（仅声明依赖，不随仓库安装）",
+  "scripts": {
+    "install:deps": "npm install",
+    "run:langchain": "npx tsx langchain-chain-tool.ts",
+    "run:camel": "npx tsx langchain-camel-roleplay.ts",
+    "run:llamaindex": "npx tsx llamaindex-werewolf-game.ts",
+    "run:autogen": "npx tsx autogen-software-team.ts",
+    "run:langgraph": "npx tsx langgraph-search-assistant.ts"
+  },
+  "dependencies": {
+    "langchain": "^0.3.0",
+    "@langchain/core": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
+    "@langchain/langgraph": "^0.2.0",
+    "llamaindex": "^0.12.0",
+    "@llamaindex/openai": "^0.4.0",
+    "@llamaindex/workflow-core": "^1.0.0",
+    "zod": "^3.23.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  },
+  "comment": "注意：@microsoft/autogen 截至 2026-08 尚未发布到 npm，因此未列入 dependencies。发布后执行 npm i @microsoft/autogen 即可运行 autogen-software-team.ts（见 README 6.2.1）。"
+}

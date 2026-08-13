@@ -34,3 +34,8 @@
 ## 任务进度
 
 （未开始）
+
+## 执行记录
+
+- 11:20 Wave A 已 dispatch（后台并行 4 agent）：Task 1(a1ca8e43) chapter01、Task 2(a85b5440) chapter02、Task 3(a5ecf028) chapter05、Task 4(ac9f3591) chapter06
+- 11:23 控制器修复核心库消息序列 bug（commit cbd749c）：ReAct 原实现每轮重复追加用户问题且首条为 assistant，改为标准交替 [system, user, assistant(tc), tool...]；PlanSolve 同步修复。测试补强断言 roles 序列。
