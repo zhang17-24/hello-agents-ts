@@ -1,0 +1,41 @@
+{
+  "name": "hello-agents-ts",
+  "version": "0.1.0",
+  "description": "《从零开始构建智能体》TypeScript 版：用 TypeScript 从零构建 LLM Agent，零运行时依赖，OpenAI 兼容 API",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev": "tsx watch",
+    "example:first-agent": "tsx chapters/chapter01-first-agent/code/first-agent.ts",
+    "example:react": "tsx chapters/chapter04-classic-patterns/code/react.ts",
+    "example:travel": "tsx chapters/chapter13-travel-assistant/code/main.ts"
+  },
+  "keywords": [
+    "agent",
+    "llm",
+    "ai",
+    "openai",
+    "deepseek",
+    "qwen",
+    "tutorial",
+    "typescript",
+    "react-agent"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
