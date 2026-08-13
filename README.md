@@ -111,10 +111,19 @@ hello-agents-ts/
 └── .env.example            # API 配置模板
 ```
 
-## 致谢
+## 致谢与许可说明
 
-本项目是 [Datawhale hello-agents《从零开始构建智能体》](https://github.com/datawhalechina/hello-agents) 的 TypeScript 重写版：代码为全新实现（MIT），教程内容参考原书结构编写。感谢 Datawhale 的开源贡献。
+本项目灵感来源于 [Datawhale hello-agents《从零开始构建智能体》](https://github.com/datawhalechina/hello-agents)，感谢 Datawhale 社区的开源贡献。
+
+**许可合规说明**：
+- 原书采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh)（署名-非商业性使用-相同方式共享）协议；
+- 本项目为**非商业**开源学习项目，符合原协议的非商业要求；
+- 本仓库所有 **TypeScript 代码为全新实现**（未翻译或复制原书代码行），采用 MIT 协议；
+- 各章**教程文档**的章节主题与教学结构参考原书编写，文字内容为全新撰写；若你觉得某章内容与原文过于接近，欢迎提 issue 指出，我们会调整；
+- 原书读者群与反馈渠道见原仓库 [README](https://github.com/datawhalechina/hello-agents)。
 
 ## License
 
-[MIT](./LICENSE)
+本项目代码：[MIT](./LICENSE)
+
+原书《从零开始构建智能体》：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh)（见[原仓库](https://github.com/datawhalechina/hello-agents/blob/main/LICENSE.txt)）
